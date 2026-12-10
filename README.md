@@ -25,12 +25,40 @@ Self-hosted identity checks for AI agents via MCP and REST.
 
 # FaceOnLive ID Card, Passport & Driver License Recognition SDK for Windows — OCR, MRZ & Document Liveness
 
-> Put runtime under `lib\cpu\` → `pip install -r requirements.txt` → `run.bat` → Postman or `run_demo.bat` (~10 min after Drive download).
+<!-- faceonlive-overview:start -->
+<p align="center">
+<img src="https://img.shields.io/badge/platform-Windows-7A5BC4?style=flat-square&logo=windows&logoColor=white" alt="badge">
+<img src="https://img.shields.io/badge/runs-100%25_offline-2A1E3D?style=flat-square" alt="badge">
+<img src="https://img.shields.io/badge/by-FaceOnLive-EC8A3A?style=flat-square" alt="badge">
+</p>
+
+On-premise **ID card, passport and driver license recognition server for Windows**: OCR, MRZ reading and ID document liveness detection behind a REST API, fully offline.
+
+| | |
+| --- | --- |
+| **Platform** | Windows |
+| **Integration** | REST API · Python |
+| **Deployment** | On-premise server — your hardware, your network |
+| **Website** | [faceonlive.com](https://faceonlive.com) · [solutions.faceonlive.si](https://solutions.faceonlive.si) |
+
+### Highlights
+
+- **Document recognition** — ID cards, passports and driver licenses
+- **Data extraction** — OCR, MRZ, barcode and QR fields
+- **ID document liveness** — screening for copies and screen replays
+- **Private by design** — offline, no cloud calls; documents stay on your device or server
+
+### Use cases
+
+eKYC / KYC onboarding · bank, fintech and telecom account opening · hotel, airport and visitor registration · age-restricted sales · document fraud screening.
+<!-- faceonlive-overview:end -->
+
+> Put runtime under `lib\cpu\` → `pip install -r requirements.txt` → `run.bat` → Postman or `run_demo.bat` (~10 min after the runtime download).
 > Jump: [Quick start](#quick-start) · [Get the runtimes](#get-the-runtimes) · [Start the API](#start-the-api) · [SDK License](#sdk-license) · [Scan options](#scan-options) · [Setup](#setup-on-your-own-app) · [About SDK](#about-sdk)
 
 ## Quick start
 
-- [ ] Clone `ID-Document-Recognition-LivenessDetection-Windows`
+- [ ] Clone `ID-Card-Passport-Recognition-SDK-Windows`
 - [ ] Download runtime into `lib\cpu\` — [Get the runtimes](#get-the-runtimes)
 - [ ] `pip install -r requirements.txt` then `run.bat` — API on **8082**
 - [ ] Copy machine code bare base64 machine code from the terminal (or `GET /api/v1/license/device-id`)
@@ -75,26 +103,25 @@ The `./lib/cpu/` tree is empty on GitHub because native binaries and model files
 
 DocumentReader is **CPU-only** — there is no `gpu\` package.
 
-**DocumentReader Windows runtime (Google Drive)**
+Download **`runtime.zip`** from [Releases](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Windows/releases).
 
 1. Clone the repo (if you have not already):
 
 ```bat
-cd ID-Document-Recognition-LivenessDetection-Windows
+cd ID-Card-Passport-Recognition-SDK-Windows
 ```
 
-1. Open the Google Drive folder above.
-2. Download **all files** in that folder (Drive: select all → Download, or download as a zip).
-3. Put every file **directly** into `.\lib\cpu\` — not inside a nested subfolder.
+1. Extract `runtime.zip`.
+2. Put every file **directly** into `.\lib\cpu\` — not inside a nested subfolder.
 
 ```text
-ID-Document-Recognition-Windows/
+ID-Card-Passport-Recognition-SDK-Windows/
 └── lib/
     └── cpu/
         ├── DocumentReaderSDK.dll
         ├── doc-eng.dll
         ├── documentsdk_models.dat
-        └── ... (helper DLLs from Drive)
+        └── ... (helper DLLs)
 ```
 
 Wrong layout: `lib\cpu\SomeFolder\DocumentReaderSDK.dll`.
